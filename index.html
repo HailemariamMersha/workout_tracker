@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day Training Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0f1117;
+    --surface:   #181c26;
+    --surface2:  #1f2333;
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.13);
+    --text:      #e8eaf0;
+    --muted:     #8b90a0;
+    --dim:       #555a6a;
+    --blue:      #4f8ef7;
+    --blue-dim:  rgba(79,142,247,0.12);
+    --green:     #3ecf8e;
+    --green-dim: rgba(62,207,142,0.11);
+    --amber:     #f5a623;
+    --amber-dim: rgba(245,166,35,0.11);
+    --purple:    #a78bfa;
+    --purple-dim:rgba(167,139,250,0.12);
+    --pink:      #f472b6;
+    --pink-dim:  rgba(244,114,182,0.11);
+    --teal:      #2dd4bf;
+    --teal-dim:  rgba(45,212,191,0.11);
+    --sans:      'Inter', sans-serif;
+    --display:   'Space Grotesk', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 48px 40px 36px;
+    border-bottom: 1px solid var(--border);
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font-family: var(--display);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 520px;
+  }
+  .header-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-val {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); }
+
+  /* ── Progress Tracking ── */
+  .progress-wrap {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .progress-text-lbl {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .progress-bar-bg {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Custom Interactive Checkbox ── */
+  .custom-cb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    background: var(--surface2);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    vertical-align: middle;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .custom-cb:checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .custom-cb:checked::before {
+    content: "✓";
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ── Nav tabs ── */
+  .nav-wrap {
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(15,17,23,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  nav {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 40px;
+  }
+  .tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: #fff; border-bottom-color: var(--blue); }
+
+  /* ── Main layout ── */
+  main { max-width: 960px; margin: 0 auto; padding: 32px 40px 80px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ── Week grid ── */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    text-align: center;
+  }
+  .day-card:hover { border-color: var(--border2); background: var(--surface2); }
+  .day-card.active { border-color: var(--blue); background: var(--blue-dim); }
+  .day-name { font-size: 10px; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .07em; }
+  .day-focus { font-size: 11px; font-weight: 500; color: var(--text); line-height: 1.3; }
+  .day-dot { width: 6px; height: 6px; border-radius: 50%; margin: 7px auto 0; }
+
+  /* ── Day detail ── */
+  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .day-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .day-title { font-family: var(--display); font-size: 22px; font-weight: 600; color: #fff; }
+  .day-goal { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+
+  /* ── Muscle up callout ── */
+  .muscle-up-callout {
+    background: var(--purple-dim);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--purple);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .muscle-up-callout strong { color: #c4b5fd; }
+
+  /* ── Exercise table ── */
+  .ex-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .ex-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--dim);
+    padding: 0 12px 8px;
+    font-weight: 500;
+  }
+  .ex-table th:last-child { text-align: right; }
+  .ex-row td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .ex-row:first-child td { border-top: none; }
+  .ex-row td:last-child { text-align: right; color: var(--muted); }
+  .ex-num { color: var(--dim); font-size: 11px; width: 30px; text-align: center; }
+  .ex-highlight td { background: var(--purple-dim); }
+  .ex-highlight .ex-name { color: var(--purple); font-weight: 500; }
+  .ex-highlight td:last-child { color: #c4b5fd; }
+  
+  /* Completed Row Polish */
+  .ex-row.completed .ex-name {
+    text-decoration: line-through;
+    opacity: 0.4;
+  }
+
+  /* ── Finisher box ── */
+  .finisher {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .finisher strong { color: var(--amber); }
+
+  /* ── Section label ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--dim);
+    margin: 28px 0 14px;
+  }
+
+  /* ── Nutrition ── */
+  .macro-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+  .cal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .metric-val { font-family: var(--display); font-size: 22px; font-weight: 600; color: #fff; }
+  .metric-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .metric-sub { font-size: 10px; color: var(--dim); margin-top: 1px; }
+
+  .meal-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .meal-head {
+    padding: 11px 16px;
+    background: var(--surface2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .meal-name { font-weight: 500; font-size: 13px; color: #fff; }
+  .meal-cal { font-size: 11px; color: var(--muted); }
+  .meal-items { padding: 10px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .meal-item { display: flex; justify-content: space-between; font-size: 13px; }
+  .meal-item-name { color: var(--muted); }
+  .meal-item-p { font-size: 12px; color: var(--blue); }
+
+  .tip-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .tip-box strong { color: var(--text); }
+
+  /* ── Muscle up roadmap ── */
+  .roadmap { display: flex; flex-direction: column; gap: 0; margin-bottom: 28px; }
+  .roadmap-phase {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .roadmap-phase:last-child { border-bottom: none; }
+  .phase-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .phase-body { flex: 1; }
+  .phase-title { font-family: var(--display); font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .phase-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .phase-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .drills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+  .drill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .drill-title { font-weight: 500; font-size: 13px; color: #fff; margin-bottom: 6px; }
+  .drill-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .drill-sets { font-size: 12px; color: var(--purple); margin-top: 6px; font-weight: 500; }
+
+  /* ── Milestone checklist ── */
+  .milestone-list { display: flex; flex-direction: column; gap: 8px; }
+  .milestone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .milestone:hover {
+    background: var(--surface2);
+  }
+  .milestone.completed span {
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  /* ── Progression ── */
+  .prog-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .prog-step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .prog-step:last-child { margin-bottom: 0; }
+  .prog-num-badge {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--blue-dim);
+    border: 1px solid rgba(79,142,247,0.3);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .prog-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .prog-text strong { color: var(--text); }
+
+  .example-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  .example-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--dim);
+    padding: 0 10px 6px;
+    font-weight: 500;
+  }
+  .example-table td {
+    padding: 7px 10px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: middle;
+  }
+  .example-table tr:last-child td { color: var(--green); font-weight: 500; }
+
+  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .signal-card {
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .signal-card.good { background: var(--green-dim); border: 1px solid rgba(62,207,142,0.2); }
+  .signal-card.bad  { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.18); }
+  .signal-title { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .signal-card.good .signal-title { color: var(--green); }
+  .signal-card.bad  .signal-title { color: #f87171; }
+  .signal-item { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: var(--dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    header, main, footer { padding-left: 20px; padding-right: 20px; }
+    nav { padding: 0 20px; overflow-x: auto; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .macro-row { grid-template-columns: 1fr 1fr; }
+    .drills-grid { grid-template-columns: 1fr; }
+    .signal-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Body recomposition · 7-day programme</p>
+  <h1>Your Training Plan</h1>
+  <p class="header-sub">5 lifting days, 1 conditioning day, 1 active recovery. Built around progressive overload and a muscle up goal.</p>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-val">5</span><span class="stat-label">Lifting days</span></div>
+    <div class="stat"><span class="stat-val">2×</span><span class="stat-label">Pull-up sessions</span></div>
+    <div class="stat"><span class="stat-val">3×</span><span class="stat-label">Core sessions</span></div>
+    <div class="stat"><span class="stat-val">~2,200</span><span class="stat-label">Training day kcal</span></div>
+    <div class="stat"><span class="stat-val">115g</span><span class="stat-label">Daily protein</span></div>
+  </div>
+
+  <!-- Global Progress Tracker Box -->
+  <div class="progress-wrap">
+    <div class="progress-text-lbl">
+      <div>
+        <span id="progress-text">0% Complete</span>
+        <span onclick="resetProgress()" style="color: var(--dim); cursor: pointer; margin-left: 12px; font-size: 11px; text-decoration: underline;">Reset Week</span>
+      </div>
+      <span id="progress-motivation" style="color: var(--blue); font-weight: 500;">Let's get after it today! ⚡</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="switchTab('schedule')">Schedule</button>
+    <button class="tab" onclick="switchTab('muscleup')">Muscle up plan</button>
+    <button class="tab" onclick="switchTab('nutrition')">Nutrition</button>
+    <button class="tab" onclick="switchTab('progression')">Progression</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ══════════════ SCHEDULE ══════════════ -->
+<div class="panel active" id="panel-schedule">
+  <div class="week-grid" id="week-grid"></div>
+  <div id="day-detail"></div>
+</div>
+
+<!-- ══════════════ MUSCLE UP ══════════════ -->
+<div class="panel" id="panel-muscleup">
+
+  <p class="section-label">Progression roadmap</p>
+  <div class="roadmap">
+    <div class="roadmap-phase">
+      <div class="phase-num" style="background:rgba(139,144,160,0.12);color:#8b90a0;border:1px solid rgba(139,144,160,0.2);">1</div>
+      <div class="phase-body">
+        <div class="phase-title">Foundation — bodyweight pull-ups</div>
+        <div class="phase-desc">You need 10 clean bodyweight pull-ups before adding load. Full dead hang at the bottom, chin clearly over the bar at the top, no kipping.</div>
+        <div class="phase-tags">
+          <span class="tag" style="background:rgba(139,144,160,0.1);color:#8b90a0;">Gate: 10 × bodyweight</span>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num" style="background:var(--blue-dim);color:var(--blue);border:1px solid rgba(79,142,247,0.25);">2</div>
+      <div class="phase-body">
+        <div class="phase-title">Weighted pull-up strength</div>
+        <div class="phase-desc">Monday: 4 sets × 3–5 reps, heavy belt load — this is your primary strength driver. Thursday: 3 sets × 6–8 reps at moderate load for volume. Add 2.5 kg when you hit the top of the range across all sets.</div>
+        <div class="phase-tags">
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue);">Mon 4×3–5 heavy</span>
+          <span class="tag" style="background:var(--blue-dim);color:var(--blue);">Thu 3×6–8 moderate</span>
+          <span class="tag" style="background:rgba(139,144,160,0.1);color:#8b90a0;">Gate: +20 kg × 3 reps</span>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num" style="background:var(--teal-dim);color:var(--teal);border:1px solid rgba(45,212,191,0.25);">3</div>
+      <div class="phase-body">
+        <div class="phase-title">Transition skill work</div>
+        <div class="phase-desc">The muscle up has two halves — the pull and the push-through. Most people only train the pull. Saturday is where you build the transition: chest-to-bar pull-ups, false grip holds, and bar dips. These are non-negotiable if you want a strict muscle up.</div>
+        <div class="phase-tags">
+          <span class="tag" style="background:var(--teal-dim);color:var(--teal);">Sat: skill session</span>
+          <span class="tag" style="background:rgba(139,144,160,0.1);color:#8b90a0;">Gate: 5 chest-to-bar · 15 bar dips</span>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-num" style="background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,0.25);">4</div>
+      <div class="phase-body">
+        <div class="phase-title">Muscle up</div>
+        <div class="phase-desc">When all three gates are hit, attempt the muscle up. Start with a slight kip to get the timing, then work toward a strict rep. The false grip and bar dip strength are what separate people who get it from people who don't.</div>
+        <div class="phase-tags">
+          <span class="tag" style="background:var(--purple-dim);color:var(--purple);">First rep goal</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Saturday transition drills</p>
+  <div class="drills-grid">
+    <div class="drill-card">
+      <div class="drill-title">Chest-to-bar pull-ups</div>
+      <div class="drill-detail">Your chest — not chin — must touch the bar. Trains the top portion of the pull that most people never reach. If you can't yet, do explosive pull-ups and try to go as high as possible.</div>
+      <div class="drill-sets">3 sets × 3–5 reps</div>
+    </div>
+    <div class="drill-card">
+      <div class="drill-title">False grip holds</div>
+      <div class="drill-detail">Rotate your wrists so the bar sits above the heel of your palm. Feels awkward — that's normal. This wrist position is what allows the transition from pull to push without losing the bar.</div>
+      <div class="drill-sets">3 sets × 20–30 sec hold</div>
+    </div>
+    <div class="drill-card">
+      <div class="drill-title">Bar dips</div>
+      <div class="drill-detail">The push phase of a muscle up is a straight bar dip. If bar dips aren't strong (15+ clean reps), you will stall at the top of every muscle up attempt regardless of your pull strength.</div>
+      <div class="drill-sets">3 sets × 8–12 reps</div>
+    </div>
+  </div>
+
+  <p class="section-label">Milestone checklist</p>
+  <div class="milestone-list" id="milestone-list">
+    <!-- Rendered dynamically via Javascript -->
+  </div>
+
+</div>
+
+<!-- ══════════════ NUTRITION ══════════════ -->
+<div class="panel" id="panel-nutrition">
+
+  <p class="section-label">Daily macro targets</p>
+  <div class="macro-row">
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--blue);">115g</div>
+      <div class="metric-label">Protein</div>
+      <div class="metric-sub">~1.8 g / kg bodyweight</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--amber);">240g</div>
+      <div class="metric-label">Carbohydrates</div>
+      <div class="metric-sub">training days</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--green);">60g</div>
+      <div class="metric-label">Fat</div>
+      <div class="metric-sub">20–35% of total kcal</div>
+    </div>
+  </div>
+  <div class="cal-row">
+    <div class="metric-card">
+      <div class="metric-val">~2,200 kcal</div>
+      <div class="metric-label">Training day target</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">~2,000 kcal</div>
+      <div class="metric-label">Rest day target</div>
+    </div>
+  </div>
+
+  <p class="section-label">Meal plan</p>
+
+  <div class="meal-block">
+    <div class="meal-head">
+      <span class="meal-name">Breakfast / post-workout</span>
+      <span class="meal-cal">~680 kcal · ~55 g protein</span>
+    </div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="meal-item-name">3 whole eggs (scrambled or boiled)</span><span class="meal-item-p">18 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">70 g rolled oats + 200 ml milk</span><span class="meal-item-p">14 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">1 scoop whey protein</span><span class="meal-item-p">22 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">1 tsp peanut butter (measured)</span><span class="meal-item-p">—</span></div>
+      <div class="meal-item"><span class="meal-item-name">1 banana or apple</span><span class="meal-item-p">—</span></div>
+    </div>
+  </div>
+
+  <div class="meal-block">
+    <div class="meal-head">
+      <span class="meal-name">Lunch</span>
+      <span class="meal-cal">~750 kcal · ~50 g protein</span>
+    </div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="meal-item-name">180 g chicken breast (grilled)</span><span class="meal-item-p">45 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">1.5 cups cooked rice</span><span class="meal-item-p">—</span></div>
+      <div class="meal-item"><span class="meal-item-name">Mixed vegetables (frozen or fresh)</span><span class="meal-item-p">—</span></div>
+      <div class="meal-item"><span class="meal-item-name">100 g low-fat yogurt</span><span class="meal-item-p">5 g P</span></div>
+    </div>
+  </div>
+
+  <div class="meal-block">
+    <div class="meal-head">
+      <span class="meal-name">Dinner (choose one)</span>
+      <span class="meal-cal">~580 kcal · ~35 g protein</span>
+    </div>
+    <div class="meal-items">
+      <div class="meal-item"><span class="meal-item-name">Option A: 2–3 eggs + brown bread + yogurt + fruit</span><span class="meal-item-p">22 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">Option B: Chicken wrap + vegetables + yogurt sauce</span><span class="meal-item-p">35 g P</span></div>
+      <div class="meal-item"><span class="meal-item-name">Option C: Tuna + pasta + olive oil + vegetables</span><span class="meal-item-p">32 g P</span></div>
+    </div>
+  </div>
+
+  <p class="section-label">Key rules</p>
+  <div class="tip-box"><strong>Whey:</strong> 1 scoop daily is enough. Use 2 only if you miss a full protein meal that day.</div>
+  <div class="tip-box"><strong>Peanut butter:</strong> Measure it. One free tablespoon is easily 180–220 kcal.</div>
+  <div class="tip-box"><strong>Vegetables:</strong> Every meal. Frozen is fine and cheap. Non-negotiable for micronutrients and satiety.</div>
+  <div class="tip-box"><strong>Steps:</strong> 7,000–10,000 steps per day. For recomposition, this matters as much as your lifting programme.</div>
+  <div class="tip-box"><strong>Rice and carbs:</strong> Don't cut them. You train in the morning — carbs fuel performance and recovery.</div>
+
+</div>
+
+<!-- ══════════════ PROGRESSION ══════════════ -->
+<div class="panel" id="panel-progression">
+
+  <p class="section-label">Progressive overload rule</p>
+  <div class="prog-card">
+    <div class="prog-step">
+      <div class="prog-num-badge">1</div>
+      <div class="prog-text">Pick a rep range (e.g. <strong>8–12 reps</strong>). Do all sets leaving <strong>1–2 reps in the tank</strong>. You do not need to train to failure on every set.</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge">2</div>
+      <div class="prog-text">When you hit the <strong>top of the range on all sets</strong> with good form, increase weight by the smallest available increment next session (usually 2.5 kg).</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge">3</div>
+      <div class="prog-text">If you <strong>miss reps two sessions in a row</strong>, hold the same weight. If you miss three sessions in a row, drop 10% and rebuild.</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge">4</div>
+      <div class="prog-text">For <strong>weighted pull-ups</strong> specifically: use a dip belt where possible. Add weight in small jumps. Prioritise form — a sloppy +25 kg pull-up is worth less than a clean +15 kg one.</div>
+    </div>
+
+    <table class="example-table">
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Exercise</th>
+          <th>Set 1</th>
+          <th>Set 2</th>
+          <th>Set 3</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Incline DB press 20 kg</td><td>10</td><td>9</td><td>8</td><td>Hold</td></tr>
+        <tr><td>2</td><td>Incline DB press 20 kg</td><td>11</td><td>10</td><td>9</td><td>Hold</td></tr>
+        <tr><td>3</td><td>Incline DB press 20 kg</td><td>12</td><td>11</td><td>10</td><td>Hold</td></tr>
+        <tr><td>4</td><td>Incline DB press 20 kg</td><td>12</td><td>12</td><td>12</td><td>↑ move to 22 kg</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Weekly tracking</p>
+  <div class="prog-card">
+    <div class="prog-step">
+      <div class="prog-num-badge" style="background:var(--green-dim);border-color:rgba(62,207,142,0.3);color:var(--green);">✓</div>
+      <div class="prog-text"><strong>Bodyweight:</strong> Morning, 3-day rolling average. Single readings are noisy — use the trend.</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge" style="background:var(--green-dim);border-color:rgba(62,207,142,0.3);color:var(--green);">✓</div>
+      <div class="prog-text"><strong>Waist circumference:</strong> At the belly button, same time each week. This is your best recomposition signal.</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge" style="background:var(--green-dim);border-color:rgba(62,207,142,0.3);color:var(--green);">✓</div>
+      <div class="prog-text"><strong>Strength lifts:</strong> Log bench, squat or leg press, and weighted pull-up weight/reps weekly.</div>
+    </div>
+    <div class="prog-step">
+      <div class="prog-num-badge" style="background:var(--green-dim);border-color:rgba(62,207,142,0.3);color:var(--green);">✓</div>
+      <div class="prog-text"><strong>Progress photos:</strong> Same lighting, same time of day, once per week or fortnight.</div>
+    </div>
+  </div>
+
+  <p class="section-label">Recomposition signals</p>
+  <div class="signal-grid">
+    <div class="signal-card good">
+      <div class="signal-title">On track</div>
+      <div class="signal-item">
+        Weight stable ±0.5 kg<br>
+        Waist slowly decreasing<br>
+        Strength improving each week<br>
+        Energy and sleep are good<br>
+        Weighted pull-up going up
+      </div>
+    </div>
+    <div class="signal-card bad">
+      <div class="signal-title">Warning signs</div>
+      <div class="signal-item">
+        Always sore, never fresh<br>
+        Strength dropping consistently<br>
+        Dreading gym sessions<br>
+        Hungry all day long<br>
+        Pull-up reps decreasing
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <span>7-day training plan — body recomposition + muscle up</span>
+  <span style="color:var(--dim);">65 kg · 165 cm · NYUAD</span>
+</footer>
+
+<script>
+const days = [
+  {
+    short:'Mon', label:'Monday', focus:'Upper strength', dotColor:'#4f8ef7',
+    badge:'Strength', badgeStyle:'background:rgba(79,142,247,0.12);color:#4f8ef7;',
+    goal:'Heavy pressing and pulling. Weighted pull-ups go first — you\'re freshest now.',
+    muscleUp: 'Weighted pull-ups (heavy) — 4 sets × 3–5 reps with belt. This is your primary strength driver toward the muscle up. Go first before any other back work.',
+    exercises:[
+      { num:1, name:'Weighted pull-ups', sets:'4', reps:'3–5', note:'muscle-up', highlight:true },
+      { num:2, name:'Bench press', sets:'4', reps:'5–8', note:'' },
+      { num:3, name:'Overhead press (barbell or DB)', sets:'3', reps:'6–8', note:'' },
+      { num:4, name:'Barbell row', sets:'3', reps:'8–10', note:'' },
+      { num:5, name:'Incline dumbbell press', sets:'3', reps:'8–10', note:'' },
+      { num:6, name:'Face pulls', sets:'3', reps:'12–15', note:'' },
+      { num:7, name:'Triceps pushdown', sets:'2', reps:'12–15', note:'' },
+      { num:8, name:'Dumbbell curls', sets:'2', reps:'12–15', note:'' },
+    ],
+    finisher:'8–10 min incline walk or bike. Skip burpees here — save recovery for Thursday.',
+  },
+  {
+    short:'Tue', label:'Tuesday', focus:'Lower strength', dotColor:'#3ecf8e',
+    badge:'Strength', badgeStyle:'background:rgba(62,207,142,0.11);color:#3ecf8e;',
+    goal:'Heavy compound lower body work. Keep form strict on squats and RDLs.',
+    muscleUp: null,
+    exercises:[
+      { num:1, name:'Back squat or leg press', sets:'4', reps:'5–8', note:'' },
+      { num:2, name:'Romanian deadlift', sets:'4', reps:'6–10', note:'' },
+      { num:3, name:'Bulgarian split squat', sets:'3', reps:'8–10 each', note:'' },
+      { num:4, name:'Hamstring curl', sets:'3', reps:'10–12', note:'' },
+      { num:5, name:'Calf raises', sets:'4', reps:'12–20', note:'' },
+      { num:6, name:'Cable crunch', sets:'3', reps:'10–15', note:'' },
+    ],
+    finisher:'10 min easy bike after lifting to flush the legs.',
+  },
+  {
+    short:'Wed', label:'Wednesday', focus:'Cardio + core', dotColor:'#f5a623',
+    badge:'Active', badgeStyle:'background:rgba(245,166,35,0.11);color:#f5a623;',
+    goal:'Zone 2 cardio, core circuit, mobility. Should be able to talk but not sing.',
+    muscleUp: null,
+    exercises:[
+      { num:1, name:'Zone 2 bike, incline walk, or elliptical', sets:'1', reps:'30–40 min', note:'' },
+      { num:2, name:'Hanging knee raises', sets:'3', reps:'10–15', note:'' },
+      { num:3, name:'Plank', sets:'3', reps:'45–60 sec', note:'' },
+      { num:4, name:'Dead bugs', sets:'3', reps:'10 each side', note:'' },
+      { num:5, name:'Pallof press', sets:'3', reps:'12 each side', note:'' },
+    ],
+    finisher:'10 min hip, hamstring, and shoulder mobility work.',
+  },
+  {
+    short:'Thu', label:'Thursday', focus:'Upper hypertrophy', dotColor:'#4f8ef7',
+    badge:'Hypertrophy', badgeStyle:'background:rgba(79,142,247,0.12);color:#4f8ef7;',
+    goal:'Higher volume, moderate load. Different exercise selection from Monday — no repeats.',
+    muscleUp: 'Weighted pull-ups (volume) — 3 sets × 6–8 reps at bodyweight or light plate. This is the volume complement to Monday\'s heavy sets. Do not try to match Monday\'s weight here.',
+    exercises:[
+      { num:1, name:'Weighted pull-ups', sets:'3', reps:'6–8', note:'muscle-up', highlight:true },
+      { num:2, name:'Incline dumbbell press', sets:'4', reps:'8–12', note:'' },
+      { num:3, name:'Seated cable row', sets:'4', reps:'8–12', note:'' },
+      { num:4, name:'Dumbbell shoulder press', sets:'3', reps:'8–12', note:'' },
+      { num:5, name:'Lateral raises', sets:'4', reps:'12–20', note:'' },
+      { num:6, name:'Rear delt fly (cable or DB)', sets:'3', reps:'12–20', note:'' },
+      { num:7, name:'Dips or close-grip push-ups', sets:'2', reps:'Near failure', note:'' },
+      { num:8, name:'Hammer curls', sets:'2', reps:'12–15', note:'' },
+    ],
+    finisher:'No core today. Let it recover for Friday.',
+  },
+  {
+    short:'Fri', label:'Friday', focus:'Lower hyper + core', dotColor:'#3ecf8e',
+    badge:'Hypertrophy', badgeStyle:'background:rgba(62,207,142,0.11);color:#3ecf8e;',
+    goal:'Higher volume lower body and a full core session. Do not go heavy on deadlift today.',
+    muscleUp: null,
+    exercises:[
+      { num:1, name:'Hip thrust or deadlift (choose one)', sets:'3', reps:'6–8', note:'' },
+      { num:2, name:'Front squat or goblet squat', sets:'3', reps:'8–12', note:'' },
+      { num:3, name:'Walking lunges', sets:'3', reps:'10 each leg', note:'' },
+      { num:4, name:'Leg extension', sets:'3', reps:'12–15', note:'' },
+      { num:5, name:'Hamstring curl', sets:'3', reps:'12–15', note:'' },
+      { num:6, name:'Calf raises', sets:'3', reps:'15–20', note:'' },
+      { num:7, name:'Weighted plank', sets:'3', reps:'45 sec', note:'' },
+      { num:8, name:'Cable crunch', sets:'3', reps:'12–15', note:'' },
+      { num:9, name:'Russian twists', sets:'2', reps:'20 total', note:'' },
+    ],
+    finisher:null,
+  },
+  {
+    short:'Sat', label:'Saturday', focus:'Full body + transition', dotColor:'#f472b6',
+    badge:'Full body', badgeStyle:'background:rgba(244,114,182,0.11);color:#f472b6;',
+    goal:'Circuit + muscle up transition skill work. Moderate intensity — fun, not destructive.',
+    muscleUp: 'Transition drills go here: chest-to-bar pull-ups (3×3–5), false grip holds (3×20–30 sec), bar dips (3×8–12). Do these before the main circuit while your grip and shoulders are fresh.',
+    exercises:[
+      { num:1, name:'Chest-to-bar pull-ups', sets:'3', reps:'3–5', note:'muscle-up', highlight:true },
+      { num:2, name:'False grip bar holds', sets:'3', reps:'20–30 sec', note:'muscle-up', highlight:true },
+      { num:3, name:'Bar dips', sets:'3', reps:'8–12', note:'muscle-up', highlight:true },
+      { num:4, name:'Pull-ups (bodyweight)', sets:'3', reps:'8–10', note:'' },
+      { num:5, name:'Push-ups', sets:'3', reps:'15–20', note:'' },
+      { num:6, name:'Goblet squat', sets:'3', reps:'12', note:'' },
+      { num:7, name:'DB Romanian deadlift', sets:'3', reps:'12', note:'' },
+      { num:8, name:'Hanging leg raises', sets:'3', reps:'10–12', note:'' },
+    ],
+    finisher:'Pick one: shadow boxing 3×2 min / bike intervals 8×(30s hard, 60s easy) / incline walk 20 min.',
+  },
+  {
+    short:'Sun', label:'Sunday', focus:'Active recovery', dotColor:'#555a6a',
+    badge:'Recovery', badgeStyle:'background:rgba(85,90,106,0.15);color:#8b90a0;',
+    goal:'Go to the gym, but do not train hard. Recovery is when recomposition actually happens.',
+    muscleUp: null,
+    exercises:[
+      { num:1, name:'Walk or easy bike', sets:'1', reps:'30–45 min', note:'' },
+      { num:2, name:'Full body stretching', sets:'1', reps:'10–15 min', note:'' },
+      { num:3, name:'Foam rolling (optional)', sets:'1', reps:'As needed', note:'' },
+      { num:4, name:'Toe raises + heel walks (shin care)', sets:'2', reps:'15–20', note:'' },
+    ],
+    finisher:'Review the week: log workouts completed, check protein targets hit, plan meals for next week.',
+  },
+];
+
+const milestones = [
+  "10+ clean bodyweight pull-ups (dead hang to chin over bar)",
+  "Weighted pull-up: +20 kg × 3 reps with control",
+  "Chest-to-bar pull-ups: 5 reps",
+  "Bar dips: 15 clean reps",
+  "False grip hold: 30 sec with comfortable wrist position",
+  "All above checked → attempt muscle up"
+];
+
+// Persistent tracking setup via localStorage
+let trackingData = JSON.parse(localStorage.getItem('training_progress')) || {
+  exercises: {},
+  milestones: {}
+};
+
+let selectedDay = 0;
+let totalExercisesCount = 0;
+days.forEach(d => totalExercisesCount += d.exercises.length);
+
+function saveStorage() {
+  localStorage.setItem('training_progress', JSON.stringify(trackingData));
+  updateGlobalProgress();
+}
+
+function toggleExercise(dayIdx, exName) {
+  const key = `${dayIdx}-${exName}`;
+  trackingData.exercises[key] = !trackingData.exercises[key];
+  saveStorage();
+  renderDay(dayIdx);
+}
+
+function toggleMilestone(idx) {
+  trackingData.milestones[idx] = !trackingData.milestones[idx];
+  saveStorage();
+  renderMilestones();
+}
+
+function resetProgress() {
+  if (confirm("Are you sure you want to reset your tracking progress for this week?")) {
+    trackingData = { exercises: {}, milestones: {} };
+    saveStorage();
+    renderDay(selectedDay);
+    renderMilestones();
+  }
+}
+
+function updateGlobalProgress() {
+  let completedCount = 0;
+  for (let key in trackingData.exercises) {
+    if (trackingData.exercises[key]) completedCount++;
+  }
+  
+  const pct = totalExercisesCount > 0 ? Math.round((completedCount / totalExercisesCount) * 100) : 0;
+  
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').innerText = `${pct}% Complete (${completedCount}/${totalExercisesCount} exercises)`;
+  
+  let msg = "Let's get after it today! ⚡";
+  if (pct > 0 && pct < 25) msg = "Gaining momentum! Keep showing up. 🔥";
+  else if (pct >= 25 && pct < 50) msg = "Strong work! Consistency is key. 📈";
+  else if (pct >= 50 && pct < 75) msg = "Over halfway there! Crush the rest of the week! 🚀";
+  else if (pct >= 75 && pct < 100) msg = "Home stretch! The muscle up is calling. 👑";
+  else if (pct === 100) msg = "Absolute Legend! 100% completion hit! 🏆";
+  
+  document.getElementById('progress-motivation').innerText = msg;
+}
+
+function renderWeekGrid() {
+  const g = document.getElementById('week-grid');
+  g.innerHTML = days.map((d, i) => `
+    <div class="day-card${i===selectedDay?' active':''}" onclick="selectDay(${i})">
+      <div class="day-name">${d.short}</div>
+      <div class="day-focus">${d.focus}</div>
+      <div class="day-dot" style="background:${i===selectedDay?d.dotColor:'#2a2f3e'}"></div>
+    </div>
+  `).join('');
+}
+
+function renderDay(i) {
+  const d = days[i];
+  const muCallout = d.muscleUp ? `
+    <div class="muscle-up-callout">
+      <span style="color:#a78bfa;font-size:15px;margin-top:1px;">↑</span>
+      <span><strong>Muscle up note:</strong> ${d.muscleUp}</span>
+    </div>
+  ` : '';
+  
+  const rows = d.exercises.map(e => {
+    const isComp = trackingData.exercises[`${i}-${e.name}`] || false;
+    return `
+      <tr class="ex-row${e.highlight?' ex-highlight':''}${isComp?' completed':''}">
+        <td class="ex-num">
+          <input type="checkbox" class="custom-cb" ${isComp?'checked':''} onchange="toggleExercise(${i}, '${e.name}')">
+        </td>
+        <td class="ex-name"><span style="color:var(--dim); margin-right:8px; font-size:11px;">${e.num}</span>${e.name}${e.highlight?' <span style="font-size:10px;padding:2px 6px;border-radius:10px;background:rgba(167,139,250,0.15);color:#a78bfa;margin-left:6px;font-weight:500;">muscle up</span>':''}</td>
+        <td>${e.sets}×</td>
+        <td>${e.reps}</td>
+      </tr>
+    `;
+  }).join('');
+  
+  const fin = d.finisher ? `<div class="finisher"><strong>Finisher:</strong> ${d.finisher}</div>` : '';
+  document.getElementById('day-detail').innerHTML = `
+    <div class="day-header">
+      <span class="day-badge" style="${d.badgeStyle}">${d.badge}</span>
+      <span class="day-title">${d.label}</span>
+    </div>
+    <p class="day-goal">${d.goal}</p>
+    ${muCallout}
+    <table class="ex-table">
+      <thead><tr><th></th><th>Exercise</th><th>Sets</th><th>Reps</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    ${fin}
+  `;
+}
+
+function renderMilestones() {
+  const mlContainer = document.getElementById('milestone-list');
+  if (!mlContainer) return;
+  mlContainer.innerHTML = milestones.map((m, idx) => {
+    const isComp = trackingData.milestones[idx] || false;
+    const isSpecial = idx === milestones.length - 1;
+    const styleStr = isSpecial ? 'border-color:rgba(167,139,250,0.3);background:var(--purple-dim);color:var(--purple);' : '';
+    const cbBorder = isSpecial ? 'border-color:rgba(167,139,250,0.4);' : '';
+    return `
+      <div class="milestone${isComp?' completed':''}" style="${styleStr}" onclick="toggleMilestone(${idx})">
+        <input type="checkbox" class="custom-cb" style="${cbBorder}" ${isComp?'checked':''} onclick="event.stopPropagation();" onchange="toggleMilestone(${idx})">
+        <span>${m}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectDay(i) {
+  selectedDay = i;
+  renderWeekGrid();
+  renderDay(i);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  if (name === 'muscleup') {
+    renderMilestones();
+  }
+}
+
+// Initial Runs
+renderWeekGrid();
+renderDay(0);
+renderMilestones();
+updateGlobalProgress();
+</script>
+</body>
+</html>
